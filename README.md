@@ -1,5 +1,9 @@
 # Sudoku Java Desktop Application
 
+## Legacy Assignment
+
+You can find my pdf report [here](./report.pdf). I also have [report.md](/report.md).
+
 ## Table of Contents
 
 - [Sudoku Java Desktop Application](#sudoku-java-desktop-application)
