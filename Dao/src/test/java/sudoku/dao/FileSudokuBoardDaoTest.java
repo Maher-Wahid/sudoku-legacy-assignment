@@ -70,4 +70,20 @@ public class FileSudokuBoardDaoTest {
 
     }
 
+    // NEW One Automated Test
+    @Test
+    public void testNamesReturnsSavedBoardNames() {
+        String boardName = "test_board";
+
+        SudokuBoard sampleBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        try (Dao<SudokuBoard> dao = SudokuBoardDaoFactory.createSudokuBoardDao(TEST_DIRECTORY)) {
+            dao.write(boardName, sampleBoard);
+
+            assertTrue(dao.names().contains(boardName));
+
+        } catch (Exception e) {
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
 }
