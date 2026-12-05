@@ -17,7 +17,7 @@ date: "December 2026"
 
 ## 1.2 The steps I took to get the system running
 
-I found some instructions in the Installation section in the [README.md](./README.md) on how to run the program.
+I found some instructions in the Installation section in the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md) on how to run the program.
 
 In the IntelliJ terminal, I did `wsl` and downloaded `mvn` in `wsl` since I didn't have this command. Then according to the instructions, I tried:
 
@@ -27,29 +27,29 @@ mvn install
 
 Unfortunately, it didn't build with the following message:
 
-![img.png](./initial-install.png)
+![Initial Build](./initial-install.png)
 
 There's too many errors going on for me... However, I have highlighted the error that makes the most sense to me. Also, this is a good starting place because using fixing version problems can help resolve other problems as well.
 
-So since it says, `[ERROR]   symbol:   variable VERSION_3_21`, so it seems like there's an issue going with the dependencies. Since I have used maven before, we know information related to these details live in a `pom.xml` file. So I went ahead and checked the version listed in [pom.xml](pom.xml) at the root of the project. It turns out there are 3 instances in the dependencies section where we are using `<version>3.19.9</version>`.
+So since it says, `[ERROR]   symbol:   variable VERSION_3_21`, so it seems like there's an issue going with the dependencies. Since I have used maven before, we know information related to these details live in a `pom.xml` file. So I went ahead and checked the version listed in [pom.xml](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/pom.xml) at the root of the project. It turns out there are 3 instances in the dependencies section where we are using `<version>3.19.9</version>`.
 
 Considering the version in the error message and the actual version in the `pom.xml` are different (hence the error), let's update the version so it reflects the right one.
 
 As I was typing, "3.21", I was getting an autofill text saying "3.21.10", so I just went ahead and used this option. I updated the 3 version instances that used the older version to the new "3.21.10". After these changes, I did `mvn  install`:
 
-![img.png](success-build.png)
+![Successful Build](success-build.png)
 
 And tada! We have a successful build. Also, by just going up a little bit in the build log, I can see there are tests that are being run and it looks like they all passed:
 
-![img.png](build-tests.png)
+![Tests in Build](build-tests.png)
 
-Moving on and going back to the [README.md](README.md), it says run the following command:
+Moving on and going back to the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md), it says run the following command:
 
 ```bash
 mvn javafx:run -pl View
 ```
 
-![img.png](view-working.png)
+![Application Loaded](view-working.png)
 
 And we have the application successfully running!
 
@@ -67,17 +67,17 @@ After deciding if the user wants to play either by starting a new or loading an 
 
 At any point throughout the game, the user is able to save their progress by saving to a file or the database.
 
-![img.png](game-view.png)
+![Sudoku Game](game-view.png)
 
 Finally, the project is using a clean interface shown above to hint the user towards what features are available in the game, many of which are discussed above. The user can click these buttons and move around in the game. The user can also look at the terminal output to get updates based on what is happening in the game. For example, the game is being saved or cannot be saved due to files already existing.
 
 ## 2.2 Name-in-UI requirement:
 
-To get my name in the application, I am modifying [en_EN.properties](View/src/main/resources/sudoku/view/bundles/en_EN.properties).
+To get my name in the application, I am modifying [en_EN.properties](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/resources/sudoku/view/bundles/en_EN.properties#L1).
 
 Here is my name in the main screen!
 
-![img.png](name-ui-req.png)
+![Name-in-UI](name-ui-req.png)
 
 \newpage
 
@@ -85,52 +85,49 @@ Here is my name in the main screen!
 
 ## 3.1 Describe the architectural style (if any) that appears to be present (e.g., layered, MVC)
 
-![img.png](arch.png)
+![Architectural Style](arch.png)
 
 Based on the above screenshot, it seems like the author is using an MVC architectural style. This is because we can clearly see packages that are labelled model and view as well as classes containing names with 'controller'. 
 
 We can see the responsibilities are likely divided accordingly to how we expect an MVC style to function. For example, we can see that the model package is simply handling classes related to the model:
 
-![img.png](model.png)
+![Model Package](model.png)
 
-And then we can see in the view package, there are classes that are responsible for organizing and displaying the information in the screen like in this [package view](View/src/main/resources/sudoku/view).
+And then we can see in the view package, there are classes that are responsible for organizing and displaying the information in the screen:
+
+![View Package](package-view.png)
 
 However, it is probably a good idea to create a package called controller just so the responsibilities of a view versus the controller can stay. This can help increase maintainability. Overall, the code is still written well because of the separation of packages and this already helps us figure things out easily. Of course, we want always go a step further and makes things even better!
 
-Nonetheless, because of this architectural style, it is easier to make modifications to the existing code to adjust to future needs. For example, adding another screen if we wanted to simply by adding another file to [view](View/src/main/resources/sudoku/view). 
+Nonetheless, because of this architectural style, it is easier to make modifications to the existing code to adjust to future needs. For example, adding another screen if we wanted to simply by adding another file to the View Package:
 
-![img.png](view.png)
+![View Package](view.png)
 
 ## 3.2 Separation between UI and Logic
 
 We are able to see a clear separation between UI and Logic. For example for UI, we can see the classes listed in the screenshot below are responsible for displaying and organizing the information on the screen.
 
-![img.png](ui.png)
+![UI](ui.png)
 
-Further, we can see that Logic responsibilities have been separated as well in the controller classes listed in this [packge view](View/src/main/java/sudoku/view). 
+Further, we can see that logic responsibilities have been separated as well in the controller classes listed here:
 
-For example, we can see that [MainMenuController.java](View/src/main/java/sudoku/view/MainMenuController.java) is in charge of handling the logic part of the application. The methods within this class such as `handleChangeLanguage`, `loadSavedSudokuGameFromDB`, and `initialize` further support the separation of logic from the rest of the files. We can see that the author really tried to ensure the UI was separated from the logic.
+![Logic/Controller](logic.png)
+
+For example, we can see that [MainMenuController.java](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/MainMenuController.java) is in charge of handling the logic part of the application. The methods within this class such as `handleChangeLanguage`, `loadSavedSudokuGameFromDB`, and `initialize` further support the separation of logic from the rest of the files. We can see that the author really tried to ensure the UI was separated from the logic.
 
 This separation of UI and logic allows us developers to maintain the application more conveniently and efficiently. They are also more readable.
 
 ## 3.3 Where is coupling high? Provide at least one specific example (class names + what depends on what)
 
-We have high coupling in [GameController.java](View/src/main/java/sudoku/view/GameController.java).
+We have high coupling in [GameController.java](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java).
 
 So this controller directly depends on several model classes such as:
 
-* [SudokuBoard](View/src/main/java/sudoku/view/GameController.java#L38)
-
-```java
-private SudokuBoard sudokuBoard // Line 38
-
-SudokuField sudokuField = sudokuBoard.getField(j, i); // Line 97
-
-if (sudokuBoard.checkEndGame()) { endGame(); }// Line 137-139
-        
-        if (sudokuBoard == null) {
-sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver()); // 65-66
-```
+* SudokuBoard
+  * [Case 1](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java#L38)
+  * [Case 2](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java#L137-L139)
+  * [Case 3](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java#L65-L66)
+* [SudokuField](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java#L97)
 
 We can see that the controller directly creates and initializes the Sudoku board, retrieves individual Sudoku fields. It also checks whether the game has ended and uses the Sudoku solver. This means GameController knows quite a lot about how the model works.
 
@@ -140,11 +137,11 @@ This is a big problem because if we change the internal implementation of Sudoku
 
 There is very strong cohesion in the Dao package.
 
-![img.png](dao.png)
+![DAO](dao.png)
 
 The DAO package demonstrates strong cohesion because its components are focused on a single responsibility and that is providing an abstraction for data access. This makes the code easier to maintain and allows different database implementations to be substituted without changing the DAO package contract.
 
-Particularly, the [FileSudokuBoardDao class](Dao/src/main/java/sudoku/dao/models/FileSudokuBoardDao.java) demonstrates strong cohesion because all its methods are closely related to one specific responsibility. It is in charge of managing Sudoku board persistence through file storage. Each method contributes to reading, writing, or managing saved Sudoku boards. This makes the class easier to understand, maintain, and modify because its functionality is focused on one purpose.
+Particularly, the [FileSudokuBoardDao class](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/Dao/src/main/java/sudoku/dao/models/FileSudokuBoardDao.java) demonstrates strong cohesion because all its methods are closely related to one specific responsibility. It is in charge of managing Sudoku board persistence through file storage. Each method contributes to reading, writing, or managing saved Sudoku boards. This makes the class easier to understand, maintain, and modify because its functionality is focused on one purpose.
 
 \newpage
 
@@ -158,13 +155,13 @@ There are tests for core Sudoku functionality, including Sudoku board validation
 
 I ran the existing automated tests using `mvn test`. All tests executed successfully, with the following results:
 
-![img.png](test1.png)
+![Tests](test1.png)
 
-![img.png](test2.png)
+![Tests](test2.png)
 
-![img_1.png](test3.png)
+![Tests](test3.png)
 
-![img_2.png](test4.png)
+![Tests](test4.png)
 
 This shows that the existing test suite is runnable and all 51 tests passed without failures, errors, or skipped tests.
 
@@ -172,27 +169,27 @@ Overall, the presence of automated tests across all three packages is very good 
 
 ## 4.2 Coverage
 
-![img_3.png](cov1.png)
+![Coverage](cov1.png)
 
-![img_4.png](cov2.png)
+![Coverage](cov2.png)
 
-![img_5.png](cov3.png)
+![Coverage](cov3.png)
 
 The Model module has the highest coverage at 87%, meaning most of its code is tested. Both Dao and JdbcDao have lower coverage at 41%, meaning there is still quite a bit of code that is not tested. Overall, the project has good testing of its core Sudoku logic, but its data storage code could use more tests.
 
 ## 4.3 One Automated Test
 
-I added a JUnit test called `testNamesReturnsSavedBoardNames()` in [FileSudokuBoardDaoTest.java](Dao/src/test/java/sudoku/dao/FileSudokuBoardDaoTest.java) to test whether the DAO correctly returns the names of saved Sudoku boards.
+I added a JUnit test called `testNamesReturnsSavedBoardNames()` in [FileSudokuBoardDaoTest.java](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/Dao/src/test/java/sudoku/dao/FileSudokuBoardDaoTest.java#L75) to test whether the DAO correctly returns the names of saved Sudoku boards.
 
 This is a unit test because it tests the DAO functionality using local file storage without requiring the full app or an external database.
 
 No refactoring was required because the existing DAO already provided the functionality needed for testing.
 
-Here is the new results from the test run, originally it was 2 tests run and now we have 3:
+Here is the new results from the test run, originally it was 2 tests run, and now we have 3:
 
-![img_6.png](unit1.png)
+![New Test](unit1.png)
 
-![img.png](unit2.png)
+![New Test](unit2.png)
 
 \newpage
 
@@ -206,13 +203,13 @@ Currently, when a user starts or loads a Sudoku game and enters the play screen,
 
 Add a "Main Menu" button to the game screen that allows users to return to the main menu without restarting the application.
 
-![img.png](feature.png)
+![New Potential Feature](feature.png)
 
 ## 5.3 Affected Classes and Modules
 
-The main changes would be in the View module. The game screen would need a new button, and the [game controller](View/src/main/java/sudoku/view/GameController.java) would need functionality to handle returning to the main menu. The existing main menu screen and its controller could be reused. Ideally, the Model and Dao modules would not need to change because this feature mainly concerns screen navigation.
+The main changes would be in the View module. The game screen would need a new button, and the [game controller](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/View/src/main/java/sudoku/view/GameController.java) would need functionality to handle returning to the main menu. The existing main menu screen and its controller could be reused. Ideally, the Model and Dao modules would not need to change because this feature mainly concerns screen navigation.
 
-![img.png](button.png)
+![View Package](button.png)
 
 ## 5.4 Architectural Risk
 
@@ -230,7 +227,7 @@ I would introduce the new functionality through the View layer's navigation logi
 
 The project does not appear to be actively maintained. The GitHub repository was archived by its owner on April 7, 2026, meaning it is now read-only. This suggests that the original developers are no longer actively maintaining it.
 
-I also had the build issue when first setting up the project. Some dependencies in the root [pom.xml](./pom.xml) needed updating before the application would compile successfully. Although I was able to fix this and get the application running, it suggests that dependency versions were not kept up to date.
+I also had the build issue when first setting up the project. Some dependencies in the root [pom.xml](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/pom.xml) needed updating before the application would compile successfully. Although I was able to fix this and get the application running, it suggests that dependency versions were not kept up to date.
 
 ## 6.2 Is technical debt visible?
 
@@ -249,11 +246,11 @@ The project follows some SOLID principles reasonably well, but there are also ar
 
 ### 6.3.1 Single Responsibility (SRP)
 
-SRP is mostly respected because say for example, [FileSudokuBoardDao.java](Dao/src/main/java/sudoku/dao/models/FileSudokuBoardDao.java) focuses on file-based persistence, giving it only one reason to change.
+SRP is mostly respected because say for example, [FileSudokuBoardDao.java](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/Dao/src/main/java/sudoku/dao/models/FileSudokuBoardDao.java) focuses on file-based persistence, giving it only one reason to change.
 
 ### 6.3.2 Open/Closed (OCP)
 
-OCP is mostly respected because say for example, the [Dao interface](Dao/src/main/java/sudoku/dao/interfaces/Dao.java) allows different persistence implementations, such as file storage and JDBC.
+OCP is mostly respected because say for example, the [Dao interface](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/Dao/src/main/java/sudoku/dao/interfaces/Dao.java) allows different persistence implementations, such as file storage and JDBC.
 
 ### 6.3.3 Liskov Substitution (LSP)
 
