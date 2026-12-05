@@ -171,15 +171,15 @@ Overall, the presence of automated tests across all three packages is very good 
 
 ### 4.2.1 Model
 
-![Coverage 3](./cov3.png)
+![Model](./cov3.png)
 
 ### 4.2.2 Dao
 
-![Coverage 1](./cov1.png)
+![Dao](./cov1.png)
 
 ### 4.2.3 JdbcDao
 
-![Coverage 2](./cov2.png)
+![JdbcDao](img.png)
 
 The Model module has the highest coverage at 87%, meaning most of its code is tested. Both Dao and JdbcDao have lower coverage at 41%, meaning there is still quite a bit of code that is not tested. Overall, the project has good testing of its core Sudoku logic, but its data storage code could use more tests.
 
