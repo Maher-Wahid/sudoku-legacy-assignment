@@ -183,6 +183,8 @@ Overall, the presence of automated tests across all three packages is very good 
 
 The Model module has the highest coverage at 87%, meaning most of its code is tested. Both Dao and JdbcDao have lower coverage at 41%, meaning there is still quite a bit of code that is not tested. Overall, the project has good testing of its core Sudoku logic, but its data storage code could use more tests.
 
+\newpage
+
 ## 4.3 One Automated Test
 
 I added a JUnit test called `testNamesReturnsSavedBoardNames()` in [FileSudokuBoardDaoTest.java](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/Dao/src/test/java/sudoku/dao/FileSudokuBoardDaoTest.java#L75) to test whether the DAO correctly returns the names of saved Sudoku boards.
