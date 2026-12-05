@@ -4,6 +4,8 @@
 
 You can find my pdf report [here](./report.pdf). I also have [report.md](/report.md).
 
+**Note:** Please download the PDF report to view and access the hyperlinks correctly, as they may not work in GitHub's PDF preview.
+
 ## Table of Contents
 
 - [Sudoku Java Desktop Application](#sudoku-java-desktop-application)

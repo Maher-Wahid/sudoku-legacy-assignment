@@ -17,7 +17,7 @@ date: "December 2026"
 
 ## 1.2 The steps I took to get the system running
 
-I found some instructions in the Installation section in the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md) on how to run the program.
+I found some instructions in the Installation section in the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md#installation) on how to run the program.
 
 In the IntelliJ terminal, I did `wsl` and downloaded `mvn` in `wsl` since I didn't have this command. Then according to the instructions, I tried:
 
@@ -43,7 +43,7 @@ And tada! We have a successful build. Also, by just going up a little bit in the
 
 ![Tests in Build](build-tests.png)
 
-Moving on and going back to the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md), it says run the following command:
+Moving on and going back to the [README.md](https://github.com/Maher-Wahid/sudoku-legacy-assignment/blob/master/README.md#installation), it says run the following command:
 
 ```bash
 mvn javafx:run -pl View
